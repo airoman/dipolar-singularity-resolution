@@ -19,7 +19,7 @@
 
 ---
 
-## 1. Geometric & Algebraic Proposal: Seeing Beyond Classical Indeterminacies
+## 1. Geometric & Algebraic Proposal: Regularizing Classical Indeterminacies
 
 In flat affine arithmetic, singularities such as $`1/0`$, $`0/0`$, $`\infty - \infty`$, or $`0^0`$ act as terminal crashes (`NaN`/`Inf` in IEEE-754) that destroy all directional and phase information. Under **angular dipolar phase geometry**, each singularity unfolds into a smooth, conservation-preserving fiber:
 
@@ -66,7 +66,7 @@ In flat affine arithmetic, singularities such as $`1/0`$, $`0/0`$, $`\infty - \i
 
 Branchless reciprocal stability is a universal GPU hardware advantage across **game engines & real-time 3D graphics** (Vulkan, DirectX 12, WebGPU, Unity, Unreal: Cook–Torrance GGX PBR specular denominators `4 * NdotV * NdotL`, grazing-angle firefly elimination, tangent-space Gram–Schmidt normalization, inverse-square lights, ray-marching SDF gradients, skeletal IK & cloth physics) as well as **GPU scientific compute & ML kernels** (CUDA, HIP, Triton: LayerNorm/RMSNorm/Adam denominators, $`N`$-body gravitational softening, SPH fluid kernels).
 
-Why `dipolarInv` outperforms standard shader workarounds:
+Comparison of `dipolarInv` with standard shader workarounds:
 - **Naive `1.0 / x`:** emits `NaN`/`Inf` pixel fireflies that propagate across post-processing bloom/TAA passes.
 - **Conditional `if (abs(x) < 1e-6)`:** induces SIMD warp/wavefront branch divergence across 32/64 GPU threads.
 - **Asymmetric `1.0 / max(x, 1e-4)`:** breaks odd sign symmetry (`inv(-x) != -inv(x)`), creating specular seams across sign flips at grazing angles.
@@ -139,9 +139,9 @@ python3 scripts/generate_figures.py
 python3 scripts/generate_extended_visuals.py
 ```
 
-## 6. Outlook: Where Branchless 3D/GPU Arithmetic Meets Quantum Scattering & UV-Finite Physics
+## 6. Shared Operator Structure: Branchless 3D/GPU Arithmetic and Quantum Scattering
 
-A central insight of this formalization is that **high-throughput branchless 3D/GPU arithmetic and quantum scattering share the exact same underlying dipolar operator**:
+Both branchless 3D/GPU arithmetic and single-mode quantum scattering share the same underlying dipolar operator:
 - In **3D graphics, gaming, and GPU compute**, replacing raw $`1/x`$ with $`\mathrm{inv}_\varepsilon(x) = \frac{x}{x^2+\varepsilon^2}`$ eliminates `NaN`/`Inf` faults and SIMD warp divergence while preserving exact odd symmetry and a certified ceiling $`\frac{1}{2\varepsilon}`$.
 - In **quantum mechanics and field theory**, the exact same pair $`(\mathrm{inv}_\varepsilon(x),\; \frac{\varepsilon}{x^2+\varepsilon^2})`$ forms the **Feynman causal propagator** $`(E - E_0 - i\varepsilon)^{-1}`$ (dispersive principal value + **Breit–Wigner** absorptive resonance, Module 15), the **Wigner phase-delay law** $`\tau_W = \frac{d}{dE}\arctan\frac{E-E_0}{\varepsilon}`$, exact **$`S`$-matrix unitarity** $`\vert S(E)\vert^2 = 1`$ (Module 16), and certified **ultraviolet damping** $`\omega e^{-\omega/\omega_c} \le \omega_c/e`$ (Module 7).
 
