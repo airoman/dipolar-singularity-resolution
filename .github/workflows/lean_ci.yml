@@ -1,0 +1,104 @@
+name: Lean 4 & Python CI (16 Modules, Dipolar Singularities)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  verify-lean4:
+    name: Build & Strictly Audit All 16 Lean 4 Modules (0 sorry)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean 4 toolchain manager)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Fetch Mathlib4 prebuilt oleans cache
+        working-directory: lean_project
+        run: |
+          lake exe cache get
+
+      - name: Build all 16 Mathlib4 modules
+        working-directory: lean_project
+        run: |
+          lake build
+
+      - name: Comprehensive forbidden-token audit (comment-stripped Lean code)
+        working-directory: lean_project
+        run: |
+          python3 - <<'EOF'
+          import glob, re, sys
+          pat = re.compile(r'\b(sorry|admit|axiom|native_decide|opaque|unsafe|constant|partial)\b|@\[extern')
+          files = sorted(glob.glob("DipolarSingularities/*.lean") + ["DipolarSingularities.lean"])
+          assert len(files) == 17, f"Expected 17 .lean files, found {len(files)}"
+          for p in files:
+              raw = open(p, encoding="utf-8").read()
+              assert len(raw.strip()) > 0, f"Empty Lean file: {p}"
+              code = re.sub(r'/-.*?-/', '', raw, flags=re.S)
+              code = re.sub(r'--.*', '', code)
+              m = pat.search(code)
+              if m:
+                  print(f"ERROR: Forbidden token '{m.group(0)}' in {p}")
+                  sys.exit(1)
+          print(f"CLEAN: 0 forbidden tokens across all {len(files)} non-empty Lean 4 files.")
+          EOF
+
+      - name: Strict canonical axiom whitelist audit
+        working-directory: lean_project
+        run: |
+          python3 - <<'EOF'
+          import re, subprocess, sys
+          audit_src = """
+          import DipolarSingularities
+          #print axioms DipolarSingularities.SplitComplex.mul_inv_cancel
+          #print axioms DipolarSingularities.dipolarInv_abs_le
+          #print axioms DipolarSingularities.tendsto_dipolarInv_classical
+          #print axioms DipolarSingularities.dipolar_regularization_synthesis
+          #print axioms DipolarSingularities.zero_mul_inv_cannot_equal_one
+          #print axioms DipolarSingularities.dipolar_spectral_energy_conservation
+          #print axioms DipolarSingularities.sokhotski_plemelj_causal_resolvent
+          #print axioms DipolarSingularities.hasDerivAt_dipolarLog_eq_dipolarInv
+          #print axioms DipolarSingularities.hasDerivAt_phase_angle_eq_poisson_kernel
+          #print axioms DipolarSingularities.cauchy_riemann_and_laplace_2d_exact
+          #print axioms DipolarSingularities.herglotz_resolvent_im_pos
+          #print axioms DipolarSingularities.cayley_scattering_unitarity
+          """
+          open("/tmp/ci_axiom_audit.lean", "w").write(audit_src)
+          out = subprocess.check_output(
+              ["lake", "env", "lean", "/tmp/ci_axiom_audit.lean"],
+              text=True, stderr=subprocess.STDOUT
+          )
+          print(out)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          matches = re.findall(r"depends on axioms:\s*\[([^\]]+)\]", out)
+          if len(matches) < 10:
+              print(f"ERROR: Expected >= 10 axiom lines, got {len(matches)}")
+              sys.exit(1)
+          for m in matches:
+              found = {a.strip() for a in m.split(",") if a.strip()}
+              extra = found - allowed
+              if extra:
+                  print(f"ERROR: Non-canonical axioms detected: {extra}")
+                  sys.exit(1)
+          print(f"STRICT AXIOM WHITELIST PASSED ({len(matches)} theorems verified <= {sorted(allowed)}).")
+          EOF
+
+  verify-python-and-visuals:
+    name: Verify Numerical Suite, GPU Benchmark & SVG Figures
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run numerical singularity verifier
+        run: python3 verify_dipolar_singularities.py
+      - name: Run GPU / 3D / ML branchless stability benchmark
+        run: python3 scripts/benchmark_gpu_branchless_vs_naive.py
+      - name: Regenerate vector SVG figures
+        run: python3 scripts/generate_figures.py
