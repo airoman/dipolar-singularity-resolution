@@ -15,6 +15,12 @@ En la aritmética real afín plana, las siete formas indeterminadas clásicas ($
 
 ---
 
+## Antecedentes: De los Cuellos de Botella `if` en GPUs y Videojuegos a la Matemática Formal
+
+Para entrar en calor sin explorar todo el repositorio: en la programación moderna de **GPUs, motores de videojuegos 3D, sombreado PBR e IA (Vulkan, DirectX 12, WebGPU, CUDA)**, los hilos se ejecutan en *warps* síncronos de 32 carriles que pierden drásticamente su rendimiento en cuanto aparece una ramificación condicional `if (abs(x) < eps)` para evitar dividir entre cero, mientras que un `1/x` directo inyecta artefactos `NaN`/`Inf` y un `max(x, eps)` destruye la simetría impar. El operador dipolar $\mathrm{inv}_\varepsilon(x) = \frac{x}{x^2+\varepsilon^2}$ (junto con su residuo exacto de Tikhonov $\frac{\varepsilon^2}{x^2+\varepsilon^2}$) resuelve este cuello de botella con **100 % de exactitud algebraica y cero ramas**. Al verificar los 16 módulos en **Lean 4** (integrados en la serie [`dipolar-geometry`](https://github.com/airoman/dipolar-geometry)), esta solución nacida del alto rendimiento computacional se convierte en teoremas universales para análisis complejo, dispersión cuántica y física matemática.
+
+---
+
 ## 1. Inventario Completo — Geometría de Fase Angular y Dipolar (26 Formas y Teoremas, `16` Módulos)
 
 | # | Forma Clásica / Singularidad | Resolución en Fase Angular y Dipolar (Geometría y Conservación Exacta) | Mód. |
@@ -68,6 +74,8 @@ La formalización de singularidades clásicas dentro del kernel estricto de Lean
    En lugar de romper $`0 \cdot y = 1`$, la identidad espectral de Tikhonov:
    <br>$`\displaystyle x \cdot \mathrm{inv}_\varepsilon(x) + \frac{\varepsilon^2}{x^2 + \varepsilon^2} = 1`$
    demuestra que en $`x = 0`$, **el 100% del peso algebraico faltante se conserva íntegramente en el canal regulador ortogonal** $`\frac{\varepsilon^2}{x^2+\varepsilon^2} = 1`$. Y para todo $`x \ne 0`$, Lean 4 certifica $`\lim_{\varepsilon \to 0^+} \mathrm{inv}_\varepsilon(x) = 1/x`$, recuperando exactamente el análisis clásico donde este existe. Al ser cada operador constructivo, total y coherente con los axiomas de Mathlib, Lean 4 certifica los 16 módulos usando únicamente `[propext, Classical.choice, Quot.sound]`.
+
+> **Qué formaliza Lean 4 y qué no:** Como sistema formal de reglas deductivas sobre $\mathbb{R}$ y $\mathbb{C}$, Lean 4 demuestra con certeza lógica del 100 % tanto la imposibilidad en campo plano ($`0 \cdot \mathrm{inv}_0 \ne 1`$) como las 26 identidades de conservación, cotas $\le \frac{1}{2\varepsilon}$, límites clásicos, resolventes de Sokhotski–Plemelj, armonicidad de Cauchy–Riemann y unitariedad de Cayley. Lean 4 **no** modela el silicio físico de la GPU (planificadores de *warps*, tiempos de cuadro ni circuitos subnormales); el desempeño gráfico y en IA se valida empíricamente mediante nuestro banco de 200,013 pruebas y [`dipolar-gpu-shaders`](https://github.com/airoman/dipolar-gpu-shaders).
 
 ---
 

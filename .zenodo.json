@@ -1,0 +1,49 @@
+{
+  "title": "Dipolar Regularization of Classical Indeterminacies and Singularities: Split-Complex (j^2 = 1) Algebra, Sokhotski-Plemelj Resolvents, Cauchy-Riemann Harmonicity, and Clifford Torus Compactification — Machine-Verified in Lean 4",
+  "upload_type": "publication",
+  "description": "A 16-module unconditional Lean 4 + Mathlib4 formalization (6,650 Lake jobs, 0 sorry) unifying 26 classical indeterminate forms and point singularities, Sokhotski-Plemelj causal resolvents, 2D Cauchy-Riemann harmonicity, Cayley S-matrix unitarity, and branchless GPU/3D/ML shader primitives benchmarked across 200,013 edge-case inputs.",
+  "creators": [
+    {
+      "name": "Ramírez Tamayo, Mariano Martín",
+      "affiliation": "Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico)",
+      "orcid": "0009-0005-6194-1845"
+    }
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Dipolar Geometry",
+    "Singularities",
+    "Tikhonov Regularization",
+    "Sokhotski-Plemelj",
+    "Split-Complex Numbers",
+    "Clifford Torus",
+    "Branchless GPU Shaders",
+    "Lean 4",
+    "Formal Verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/airoman/dipolar-geometry",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24639898",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24639811",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24556170",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "publication_type": "article"
+}
