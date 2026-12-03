@@ -15,3 +15,15 @@ import DipolarSingularities.DiracDeltaSchwarzschildAndZetaPole
 
 import DipolarSingularities.SokhotskiPlemeljAndResolventIdentity
 import DipolarSingularities.CauchyRiemannHarmonicAndCayleyUnitarity
+
+/-- info: 'DipolarSingularities.dipolar_regularization_synthesis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms DipolarSingularities.dipolar_regularization_synthesis
+
+/-- info: 'DipolarSingularities.sokhotski_plemelj_causal_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms DipolarSingularities.sokhotski_plemelj_causal_resolvent
+
+/-- info: 'DipolarSingularities.hasDerivAt_dipolarLog_eq_dipolarInv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms DipolarSingularities.hasDerivAt_dipolarLog_eq_dipolarInv
