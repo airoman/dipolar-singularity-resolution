@@ -69,6 +69,8 @@ jobs:
           #print axioms DipolarSingularities.cauchy_riemann_and_laplace_2d_exact
           #print axioms DipolarSingularities.herglotz_resolvent_im_pos
           #print axioms DipolarSingularities.cayley_scattering_unitarity
+          #print axioms DipolarSingularities.tikhonov_all_order_conservation
+          #print axioms DipolarSingularities.dipolar_complete_differential_integral_hierarchy
           """
           open("/tmp/ci_axiom_audit.lean", "w").write(audit_src)
           out = subprocess.check_output(

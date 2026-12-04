@@ -79,3 +79,15 @@ import DipolarSingularities.CauchyRiemannHarmonicAndCayleyUnitarity
 /-- info: 'DipolarSingularities.hasDerivAt_dipolarLog_eq_dipolarInv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms DipolarSingularities.hasDerivAt_dipolarLog_eq_dipolarInv
+
+/-- info: 'DipolarSingularities.tikhonov_all_order_conservation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms DipolarSingularities.tikhonov_all_order_conservation
+
+/--
+info: 'DipolarSingularities.dipolar_complete_differential_integral_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms DipolarSingularities.dipolar_complete_differential_integral_hierarchy

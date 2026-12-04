@@ -24,12 +24,12 @@ keywords:
   - "Mathlib4"
   - "Formal Verification"
 abstract: >-
-  A 16-module unconditional Lean 4 + Mathlib4 formalization (6,650 Lake jobs, 0 sorry,
-  strictly [propext, Classical.choice, Quot.sound]) unifying 26 classical indeterminate forms,
-  transcendental and physical point singularities, the algebraic no-go theorem (0 * inv0 != 1),
-  Sokhotski-Plemelj complex causal resolvents, 2D Cauchy-Riemann harmonicity, Herglotz positivity,
-  Cayley S-matrix unitarity, and branchless GPU/3D/ML shader primitives benchmarked across
-  200,013 edge-case inputs.
+  A 16-module unconditional Lean 4 + Mathlib4 formalization (7,198 Lake jobs, 0 sorry,
+  strictly [propext, Classical.choice, Quot.sound]) unifying classical indeterminate forms,
+  transcendental and local scalar pole factors, the algebraic no-go theorem (0 * inv0 != 1),
+  all-order Tikhonov conservation (forall n : N), Lebesgue FTC-2 potential recovery and symmetric
+  principal-value neutrality, Sokhotski-Plemelj complex causal resolvents, 2D Cauchy-Riemann
+  harmonicity, Herglotz positivity, Cayley S-matrix unitarity, and branchless GPU/3D/ML shader primitives.
 references:
   - type: software
     title: "Riemann Dipolar Geometry: Stereographic North-Pole Compactification on S³ and Clifford Torus Phase Dynamics"
