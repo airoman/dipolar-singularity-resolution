@@ -35,20 +35,20 @@ In flat affine arithmetic, singularities such as $`1/0`$, $`0/0`$, $`\infty - \i
 
 ## 2. Visual & Dynamical Evidence (4 Vector SVGs + 3 Live Animations)
 
-### Animation 1: Live $`\varepsilon`$-Sweep of $`1/0`$ Regularization ($`x/(x^2+\varepsilon^2)`$ vs. $`1/x`$)
-*Crimson dashed: classical $`1/x`$ blowing up at $`x = 0`$. Cyan: dipolar inverse $`x/(x^2+\varepsilon^2)`$ bounded by $`1/(2\varepsilon)`$. Gold dot: exact value $`0`$ at $`x = 0`$.*
+### Animation 1: Live $`\varepsilon`$-Sweep of $`1/0`$ Dipolar & Order-2 Hyper-Dipolar Regularization + Exact Tikhonov Conservation
+*Left: classical $`1/x`$ blow-up (red dashed) vs. Dipolar $`s_{1,\varepsilon}(x)`$ (cyan, bounded by $`\pm 1/(2\varepsilon)`$) and Order-2 Hyper-Dipolar $`s_{2,\varepsilon}(x)`$ (purple, sharp optimal peak $`\pm C_2^*/\varepsilon`$ with $`C_2^{*2} = (107+51\sqrt{17})/512`$). Right: exact Tikhonov spectral energy partition $`x\cdot\mathrm{inv}_\varepsilon(x) + \varepsilon^2/(x^2+\varepsilon^2) \equiv 1.000000`$.*
 <p align="center">
   <img src="figures/animations/01_dipolar_1_over_0_sweep.gif" alt="Dipolar 1/0 Sweep Animation" width="100%" />
 </p>
 
-### Animation 2: Live $`\varepsilon`$-Sweep of $`\ln(0)`$ and $`\tan(\pi/2)`$ Asymptote Resolution
-*Left: classical $`\ln\vert x\vert \to -\infty`$ (crimson dashed) vs. smooth Dipolar Log $`\frac{1}{2}\ln(x^2+\varepsilon^2) \ge \ln\varepsilon`$ (cyan, gold finite floor). Right: classical $`\tan\theta \to \pm\infty`$ (crimson dashed) vs. smooth Dipolar Tan (cyan, gold exact $`0`$ at $`\pi/2`$, bounded by $`\frac{1}{2\varepsilon}`$).*
+### Animation 2: Live $`\varepsilon`$-Sweep of $`\ln(0)`$ Potential and $`\tan(\pi/2)`$ Asymptote Resolution
+*Left: classical $`\ln\vert x\vert \to -\infty`$ (red dashed) vs. smooth Dipolar Log $`\frac{1}{2}\ln(x^2+\varepsilon^2) \ge \ln\varepsilon`$ (cyan, gold finite floor, Lebesgue FTC-2 potential). Right: classical $`\tan\theta \to \pm\infty`$ vs. smooth Dipolar Tan (exact $`0`$ at $`\pi/2`$, bounded by $`\frac{1}{2\varepsilon}`$).*
 <p align="center">
   <img src="figures/animations/02_ln0_and_tan_asymptote_sweep.gif" alt="Dipolar ln(0) and tan(pi/2) Sweep Animation" width="100%" />
 </p>
 
-### Animation 3: Live $`\varepsilon`$-Sweep of the Sokhotski–Plemelj Complex Causal Resolvent
-*Cyan odd wave: real Cauchy Principal Value $`\mathrm{inv}_\varepsilon(x) = \frac{x}{x^2+\varepsilon^2}`$. Gold bell: imaginary Lorentzian Dirac/Poisson kernel $`\frac{\varepsilon}{x^2+\varepsilon^2}`$. Both sharpen simultaneously as $`\varepsilon \to 0^+`$ while satisfying exact Cauchy–Riemann harmonicity ($`\Delta_{2\mathrm{D}} = 0`$) and unit Cayley $`S`$-matrix phase.*
+### Animation 3: Sokhotski–Plemelj Causal Propagator & Unitary Cayley $`S`$-Matrix ($`\vert S_\varepsilon\vert^2 = 1`$)
+*Left: real Cauchy Principal Value $`\mathrm{inv}_\varepsilon(x)`$ (cyan) and imaginary Lorentzian Dirac kernel $`\frac{\varepsilon}{x^2+\varepsilon^2}`$ (gold). Right: unitary Cayley scattering trajectory $`S_\varepsilon(x) = \frac{x-i\varepsilon}{x+i\varepsilon}`$ winding smoothly around the unit circle $`S^1`$ ($`\vert S_\varepsilon(x)\vert^2 = 1.000000`$).*
 <p align="center">
   <img src="figures/animations/03_sokhotski_plemelj_resolvent_sweep.gif" alt="Sokhotski-Plemelj Complex Resolvent Animation" width="100%" />
 </p>

@@ -241,5 +241,6 @@ def generate_anim3_sokhotski_plemelj():
 
 if __name__ == "__main__":
     generate_fig4_svg()
-    generate_anim2_ln0_and_tan()
-    generate_anim3_sokhotski_plemelj()
+    from generate_animations import render_animation, draw_anim_02, draw_anim_03
+    render_animation("02_ln0_and_tan_asymptote_sweep", draw_anim_02, n_frames=96)
+    render_animation("03_sokhotski_plemelj_resolvent_sweep", draw_anim_03, n_frames=96)
