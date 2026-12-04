@@ -1,7 +1,8 @@
 {
   "title": "Dipolar Regularization of Classical Indeterminacies and Singularities: Split-Complex (j^2 = 1) Algebra, Sokhotski-Plemelj Resolvents, Cauchy-Riemann Harmonicity, and Clifford Torus Compactification — Machine-Verified in Lean 4",
+  "version": "1.1.0",
   "upload_type": "publication",
-  "description": "A 16-module unconditional Lean 4 + Mathlib4 formalization (6,650 Lake jobs, 0 sorry) unifying 26 classical indeterminate forms and point singularities, Sokhotski-Plemelj causal resolvents, 2D Cauchy-Riemann harmonicity, Cayley S-matrix unitarity, and branchless GPU/3D/ML shader primitives benchmarked across 200,013 edge-case inputs.",
+  "description": "A 16-module unconditional Lean 4 + Mathlib4 formalization (7,198 Lake jobs, 0 sorry) unifying classical indeterminate forms, the algebraic no-go theorem (0 * inv0 != 1), arbitrary-order m-th Neumann-Tikhonov hyper-dipolar resolvents (2m-th order convergence, quantized origin slope m/eps^2, sublinear energy ceiling (2m-1)/4, and exact sharp m=2 extremal constant C_2^{*2} = (107 + 51*sqrt(17))/512 attained at x_* = eps*sqrt((sqrt(17)-3)/2)), universal regularizer stiffness-accuracy uncertainty, Lebesgue FTC-2 potential recovery, Sokhotski-Plemelj resolvents, and branchless GPU/3D/ML shader primitives.",
   "creators": [
     {
       "name": "Ramírez Tamayo, Mariano Martín",
