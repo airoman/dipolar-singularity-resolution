@@ -161,9 +161,11 @@ float dipolarPBRSpecular(float D, float F, float G, float NdotV, float NdotL, fl
 13. **Penrose, R.** (1955). "A Generalized Inverse for Matrices." *Mathematical Proceedings of the Cambridge Philosophical Society*, 51(3), 406–413.
 14. **Kruskal, M. D.** (1960). "Maximal Extension of Schwarzschild Metric." *Physical Review*, 119(5), 1743–1745.
 15. **Tikhonov, A. N.** (1963). "Solution of Incorrectly Formulated Problems and the Regularization Method." *Soviet Mathematics Doklady*, 4, 1035–1038.
-16. **Knuth, D. E.** (1992). "Two Notes on Notation." *American Mathematical Monthly*, 99(5), 403–422.
-17. **Setzer, A.** (1997). *Wheels*. Uppsala University Technical Report.
-18. **Carlström, J.** (2004). "Wheels — On Division by Zero." *Mathematical Structures in Computer Science*, 14(1), 143–184.
-19. **The mathlib Community** (2020). "The Lean Mathematical Library." *Proceedings of CPP 2020*, ACM, 367–381.
-20. **de Moura, L. & Ullrich, S.** (2021). "The Lean 4 Theorem Prover and Programming Language." *Automated Deduction — CADE 28*, LNCS 12699, Springer, 625–635.
-21. **Ramírez Tamayo, M. M.** (2026). *Riemann Dipolar Geometry: Stereographic North-Pole Compactification on $`S^3`$ and Clifford Torus Phase Dynamics*. Zenodo, DOI: [`10.5281/zenodo.24556170`](https://doi.org/10.5281/zenodo.24556170).
+16. **Lardy, L. J.** (1975). "A variation of successive approximations for linear equations involving unbounded operators." *Journal of Optimization Theory and Applications*, 17(1–2), 49–60.
+17. **Groetsch, C. W.** (1984). *The Theory of Tikhonov Regularization for Fredholm Equations of the First Kind*. Research Notes in Mathematics, Vol. 105, Pitman, Boston.
+18. **Knuth, D. E.** (1992). "Two Notes on Notation." *American Mathematical Monthly*, 99(5), 403–422.
+19. **Setzer, A.** (1997). *Wheels*. Uppsala University Technical Report.
+20. **Carlström, J.** (2004). "Wheels — On Division by Zero." *Mathematical Structures in Computer Science*, 14(1), 143–184.
+21. **The mathlib Community** (2020). "The Lean Mathematical Library." *Proceedings of CPP 2020*, ACM, 367–381.
+22. **de Moura, L. & Ullrich, S.** (2021). "The Lean 4 Theorem Prover and Programming Language." *Automated Deduction — CADE 28*, LNCS 12699, Springer, 625–635.
+23. **Ramírez Tamayo, M. M.** (2026). *Riemann Dipolar Geometry: Stereographic North-Pole Compactification on $`S^3`$ and Clifford Torus Phase Dynamics*. Zenodo, DOI: [`10.5281/zenodo.24556170`](https://doi.org/10.5281/zenodo.24556170).
