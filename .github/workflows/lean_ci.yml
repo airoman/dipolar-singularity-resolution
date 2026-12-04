@@ -71,6 +71,9 @@ jobs:
           #print axioms DipolarSingularities.cayley_scattering_unitarity
           #print axioms DipolarSingularities.tikhonov_all_order_conservation
           #print axioms DipolarSingularities.dipolar_complete_differential_integral_hierarchy
+          #print axioms DipolarSingularities.hyperDipolarInv_superconvergence_and_bounds
+          #print axioms DipolarSingularities.hasDerivAt_hyperDipolarInv_origin_stiffness
+          #print axioms DipolarSingularities.universal_regularizer_accuracy_stiffness_uncertainty
           """
           open("/tmp/ci_axiom_audit.lean", "w").write(audit_src)
           out = subprocess.check_output(

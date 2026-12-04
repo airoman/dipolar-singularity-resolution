@@ -91,3 +91,27 @@ info: 'DipolarSingularities.dipolar_complete_differential_integral_hierarchy' de
 -/
 #guard_msgs in
 #print axioms DipolarSingularities.dipolar_complete_differential_integral_hierarchy
+
+/--
+info: 'DipolarSingularities.hyperDipolarInv_superconvergence_and_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms DipolarSingularities.hyperDipolarInv_superconvergence_and_bounds
+
+/--
+info: 'DipolarSingularities.hasDerivAt_hyperDipolarInv_origin_stiffness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms DipolarSingularities.hasDerivAt_hyperDipolarInv_origin_stiffness
+
+/--
+info: 'DipolarSingularities.universal_regularizer_accuracy_stiffness_uncertainty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms DipolarSingularities.universal_regularizer_accuracy_stiffness_uncertainty
