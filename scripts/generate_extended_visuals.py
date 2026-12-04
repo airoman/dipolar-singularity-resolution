@@ -81,7 +81,7 @@ def generate_fig4_svg():
   <text x="695" y="72" fill="#f0f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">GPU Shaders: Naive 1/x vs. max(x,ε) vs. dipolarInv</text>
   <text x="695" y="346" fill="#c9d1d9" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle">Red: NaN/Inf fireflies · Amber: clamp breaks sign · Green: branchless odd symmetry</text>
 
-  <text x="470" y="388" fill="#8b949e" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle">Machine-Verified in Lean 4 (16 Modules, 6,650 Lake jobs, 0 sorry) — dipolar-singularity-resolution</text>
+  <text x="470" y="388" fill="#8b949e" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle">Machine-Verified in Lean 4 (16 Modules, 7,198 Lake jobs, 0 sorry) — dipolar-singularity-resolution</text>
 </svg>
 """
     out = os.path.join(FIG_DIR, "fig4_sokhotski_plemelj_and_gpu.svg")
