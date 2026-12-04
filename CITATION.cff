@@ -27,7 +27,9 @@ abstract: >-
   A 16-module unconditional Lean 4 + Mathlib4 formalization (7,198 Lake jobs, 0 sorry,
   strictly [propext, Classical.choice, Quot.sound]) unifying classical indeterminate forms,
   the algebraic no-go theorem (0 * inv0 != 1), the arbitrary-order m-th Neumann-Tikhonov
-  hyper-dipolar hierarchy (2m-th order super-algebraic convergence and quantized origin slope m/eps^2)
+  hyper-dipolar hierarchy (2m-th order super-algebraic convergence, quantized origin slope m/eps^2,
+  sublinear squared-amplitude ceiling (2m-1)/4, and exact sharp m=2 extremal constant
+  C_2^{*2} = (107 + 51*sqrt(17))/512 attained at x_* = eps*sqrt((sqrt(17)-3)/2))
   paired with a universal regularizer accuracy-stiffness uncertainty lower bound (L >= (1-delta)/x^2),
   Lebesgue FTC-2 potential recovery and principal-value neutrality, Sokhotski-Plemelj causal resolvents,
   2D Cauchy-Riemann harmonicity, Cayley S-matrix unitarity, and branchless GPU/3D/ML shader primitives.

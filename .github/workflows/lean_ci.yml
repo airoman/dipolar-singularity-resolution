@@ -74,6 +74,8 @@ jobs:
           #print axioms DipolarSingularities.hyperDipolarInv_superconvergence_and_bounds
           #print axioms DipolarSingularities.hasDerivAt_hyperDipolarInv_origin_stiffness
           #print axioms DipolarSingularities.universal_regularizer_accuracy_stiffness_uncertainty
+          #print axioms DipolarSingularities.hyperDipolarInv_sublinear_energy_ceiling
+          #print axioms DipolarSingularities.hyperDipolarInv2_exact_sharp_constant_iff
           """
           open("/tmp/ci_axiom_audit.lean", "w").write(audit_src)
           out = subprocess.check_output(

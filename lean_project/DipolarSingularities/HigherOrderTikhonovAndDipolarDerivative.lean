@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -242,5 +243,179 @@ theorem universal_regularizer_accuracy_stiffness_uncertainty :
     have hx2_pos : 0 < x ^ 2 := sq_pos_of_ne_zero hx
     have h1 : 1 - δ ≤ L * x ^ 2 := by linarith [hquad x]
     exact (div_le_iff₀ hx2_pos).mpr h1
+
+/-! ### Sublinear `O(√m)` Ceiling (`∀ m ≥ 1`) & Exact Closed-Form Sharp Extremal Constant `(107 + 51√17)/512` -/
+
+/-- **Sublinear `O(√m)` Amplitude Ceiling (`∀ m ≥ 1`):**
+    Strictly beats the naive triangle-inequality linear bound `|s_{m,ε}(x)| ≤ m / (2ε)` (`ε² s_{m,ε}² ≤ m²/4`)
+    for every `m ≥ 2` by proving the exact sublinear squared-amplitude law:
+    `eps² * (hyperDipolarInv m eps x)² ≤ (2 * m - 1) / 4` (hence `|s_{m,ε}(x)| ≤ √(2m - 1) / (2ε)`). -/
+theorem hyperDipolarInv_sublinear_energy_ceiling {m : ℕ} (hm : 1 ≤ m) {eps : ℝ} (heps : 0 < eps)
+    (x : ℝ) :
+    eps ^ 2 * (hyperDipolarInv m eps x) ^ 2 ≤ (2 * (m : ℝ) - 1) / 4 := by
+  have hden_pos : 0 < x ^ 2 + eps ^ 2 := by positivity
+  have hden : x ^ 2 + eps ^ 2 ≠ 0 := ne_of_gt hden_pos
+  let r : ℝ := eps ^ 2 / (x ^ 2 + eps ^ 2)
+  have hr_nonneg : 0 ≤ r := by dsimp [r]; positivity
+  have hr_le_one : r ≤ 1 := by
+    dsimp [r]; exact div_le_one_of_le₀ (by linarith [sq_nonneg x]) (le_of_lt hden_pos)
+  have hgeom : ∀ n : ℕ, (1 - r) * ∑ j ∈ Finset.range n, r ^ j = 1 - r ^ n := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ, mul_add, ih, pow_succ]
+      ring
+  have hform : ∀ n : ℕ,
+      eps ^ 2 * (hyperDipolarInv n eps x) ^ 2 =
+        r * (1 - r) * (∑ j ∈ Finset.range n, r ^ j) ^ 2 := by
+    intro n
+    unfold hyperDipolarInv
+    have hpref : eps ^ 2 * (x / (x ^ 2 + eps ^ 2)) ^ 2 = r * (1 - r) := by
+      dsimp [r]; field_simp [hden]; ring
+    calc
+      eps ^ 2 * (x / (x ^ 2 + eps ^ 2) * ∑ j ∈ Finset.range n, r ^ j) ^ 2
+        = (eps ^ 2 * (x / (x ^ 2 + eps ^ 2)) ^ 2) * (∑ j ∈ Finset.range n, r ^ j) ^ 2 := by ring
+      _ = r * (1 - r) * (∑ j ∈ Finset.range n, r ^ j) ^ 2 := by rw [hpref]
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hm
+  clear hm
+  rw [hform (k + 1)]
+  induction k with
+  | zero =>
+    simp
+    nlinarith [sq_nonneg (r - 1 / 2)]
+  | succ n ih =>
+    have hdiff :
+        r * (1 - r) * (∑ j ∈ Finset.range (n + 2), r ^ j) ^ 2 -
+          r * (1 - r) * (∑ j ∈ Finset.range (n + 1), r ^ j) ^ 2 =
+        r ^ (n + 2) * (1 - r ^ (n + 1)) + r ^ (n + 2) * (1 - r ^ (n + 2)) := by
+      rw [Finset.sum_range_succ]
+      calc
+        r * (1 - r) * (∑ j ∈ Finset.range (n + 1), r ^ j + r ^ (n + 1)) ^ 2 -
+            r * (1 - r) * (∑ j ∈ Finset.range (n + 1), r ^ j) ^ 2
+          = r ^ (n + 2) * (2 * ((1 - r) * ∑ j ∈ Finset.range (n + 1), r ^ j) +
+              (1 - r) * r ^ (n + 1)) := by
+            rw [pow_succ r (n + 1)]; ring
+        _ = r ^ (n + 2) * (2 * (1 - r ^ (n + 1)) + (1 - r) * r ^ (n + 1)) := by
+            rw [hgeom (n + 1)]
+        _ = r ^ (n + 2) * (1 - r ^ (n + 1)) + r ^ (n + 2) * (1 - r ^ (n + 2)) := by
+            rw [pow_succ r (n + 1)]; ring
+    have hb1 : r ^ (n + 2) * (1 - r ^ (n + 1)) ≤ 1 / 4 := by
+      have hpow_le : r ^ (n + 2) ≤ r ^ (n + 1) := by
+        rw [pow_succ]
+        exact mul_le_of_le_one_right (pow_nonneg hr_nonneg _) hr_le_one
+      have h1_sub : 0 ≤ 1 - r ^ (n + 1) :=
+        sub_nonneg.mpr (pow_le_one₀ hr_nonneg hr_le_one)
+      have hstep : r ^ (n + 2) * (1 - r ^ (n + 1)) ≤ r ^ (n + 1) * (1 - r ^ (n + 1)) :=
+        mul_le_mul_of_nonneg_right hpow_le h1_sub
+      nlinarith [sq_nonneg (r ^ (n + 1) - 1 / 2)]
+    have hb2 : r ^ (n + 2) * (1 - r ^ (n + 2)) ≤ 1 / 4 := by
+      nlinarith [sq_nonneg (r ^ (n + 2) - 1 / 2)]
+    change r * (1 - r) * (∑ j ∈ Finset.range (n + 2), r ^ j) ^ 2 ≤
+      (2 * (((n + 2 : ℕ) : ℝ)) - 1) / 4
+    push_cast at ih ⊢
+    linarith
+
+/-- **Exact Closed-Form Sharp Extremal Constant for `m = 2` (`(107 + 51√17) / 512`):**
+    1. **Universal Sharp Upper Bound:** For every `eps > 0` and every `x ∈ ℝ`,
+       `eps² * (hyperDipolarInv 2 eps x)² ≤ (107 + 51 * √17) / 512` (`≈ 0.61968435 < 0.75 < 1`).
+    2. **Exact `iff` Characterization of Extremal Locus:** Equality holds **if and only if**
+       `x² = ((√17 - 3) / 2) * eps²`.
+    3. **Explicit Positive Attaining Witness:** At `x_* = eps * √((√17 - 3) / 2) > 0`,
+       `eps² * (hyperDipolarInv 2 eps x_*)² = (107 + 51 * √17) / 512` identically! -/
+theorem hyperDipolarInv2_exact_sharp_constant_iff {eps : ℝ} (heps : 0 < eps) :
+    let C2 : ℝ := (107 + 51 * Real.sqrt 17) / 512
+    (∀ x : ℝ, eps ^ 2 * (hyperDipolarInv 2 eps x) ^ 2 ≤ C2) ∧
+    (∀ x : ℝ, eps ^ 2 * (hyperDipolarInv 2 eps x) ^ 2 = C2 ↔
+      x ^ 2 = ((Real.sqrt 17 - 3) / 2) * eps ^ 2) ∧
+    (∃ xStar : ℝ, 0 < xStar ∧ eps ^ 2 * (hyperDipolarInv 2 eps xStar) ^ 2 = C2) := by
+  intro C2
+  set s : ℝ := Real.sqrt 17
+  have hs2 : s ^ 2 = 17 := Real.sq_sqrt (by norm_num)
+  have hs0 : s ^ 2 - 17 = 0 := by linarith
+  have hs_gt4 : 4 < s := by
+    have hs_nonneg : 0 ≤ s := Real.sqrt_nonneg 17
+    nlinarith [hs2]
+  have heps_ne : eps ≠ 0 := ne_of_gt heps
+  have heps2_pos : 0 < eps ^ 2 := sq_pos_of_pos heps
+  -- Exact rational reduction to `t = x² / eps²`
+  have hval : ∀ x : ℝ,
+      let t := x ^ 2 / eps ^ 2
+      eps ^ 2 * (hyperDipolarInv 2 eps x) ^ 2 = t * (t + 2) ^ 2 / (t + 1) ^ 4 := by
+    intro x t
+    have hden_pos : 0 < x ^ 2 + eps ^ 2 := by positivity
+    have ht1_pos : 0 < t + 1 := by dsimp [t]; positivity
+    unfold hyperDipolarInv
+    rw [Finset.sum_range_succ, Finset.sum_range_one]
+    dsimp [t]
+    field_simp [heps_ne, ne_of_gt hden_pos, ne_of_gt ht1_pos]
+    ring
+  -- Exact SOS polynomial factorization in `ℚ(√17)[t]`
+  have hpoly : ∀ t : ℝ,
+      C2 * (t + 1) ^ 4 - t * (t + 2) ^ 2 =
+      (t - (s - 3) / 2) ^ 2 *
+        (C2 * t ^ 2 + ((231 + 79 * s) / 256) * t + (499 + 123 * s) / 512) := by
+    intro t
+    dsimp [C2]
+    linear_combination
+      -((-239 / 2048 + 123 / 2048 * s) +
+        (-489 / 1024 + 79 / 1024 * s) * t +
+        (-831 / 2048 + 51 / 2048 * s) * t ^ 2 +
+        (-51 / 512) * t ^ 3) * hs0
+  have hQ_pos : ∀ t : ℝ, 0 ≤ t →
+      0 < C2 * t ^ 2 + ((231 + 79 * s) / 256) * t + (499 + 123 * s) / 512 := by
+    intro t ht
+    have hC2_pos : 0 < C2 := by dsimp [C2]; linarith
+    have hc1_pos : 0 < (231 + 79 * s) / 256 := by linarith
+    have hc0_pos : 0 < (499 + 123 * s) / 512 := by linarith
+    have ht2 : 0 ≤ C2 * t ^ 2 := mul_nonneg (le_of_lt hC2_pos) (sq_nonneg t)
+    have ht1 : 0 ≤ ((231 + 79 * s) / 256) * t := mul_nonneg (le_of_lt hc1_pos) ht
+    linarith
+  have hub : ∀ x : ℝ, eps ^ 2 * (hyperDipolarInv 2 eps x) ^ 2 ≤ C2 := by
+    intro x
+    rw [hval x]
+    set t := x ^ 2 / eps ^ 2
+    have ht_nonneg : 0 ≤ t := by dsimp [t]; positivity
+    have ht1_pos : 0 < (t + 1) ^ 4 := by positivity
+    rw [div_le_iff₀ ht1_pos]
+    have hdiff_nonneg : 0 ≤ C2 * (t + 1) ^ 4 - t * (t + 2) ^ 2 := by
+      rw [hpoly t]
+      exact mul_nonneg (sq_nonneg _) (le_of_lt (hQ_pos t ht_nonneg))
+    linarith
+  have hiff : ∀ x : ℝ, eps ^ 2 * (hyperDipolarInv 2 eps x) ^ 2 = C2 ↔
+      x ^ 2 = ((s - 3) / 2) * eps ^ 2 := by
+    intro x
+    rw [hval x]
+    set t := x ^ 2 / eps ^ 2
+    have ht_nonneg : 0 ≤ t := by dsimp [t]; positivity
+    have ht1_ne : (t + 1) ^ 4 ≠ 0 := by positivity
+    have hQ_ne : C2 * t ^ 2 + ((231 + 79 * s) / 256) * t + (499 + 123 * s) / 512 ≠ 0 :=
+      ne_of_gt (hQ_pos t ht_nonneg)
+    constructor
+    · intro heq
+      have hzero : C2 * (t + 1) ^ 4 - t * (t + 2) ^ 2 = 0 := by
+        have hmul := (div_eq_iff ht1_ne).mp heq
+        linarith
+      rw [hpoly t] at hzero
+      have hsq0 : (t - (s - 3) / 2) ^ 2 = 0 :=
+        (mul_eq_zero.mp hzero).resolve_right hQ_ne
+      have ht_eq : t = (s - 3) / 2 := sub_eq_zero.mp (sq_eq_zero_iff.mp hsq0)
+      dsimp [t] at ht_eq
+      exact (div_eq_iff (ne_of_gt heps2_pos)).mp ht_eq
+    · intro hx2
+      have ht_eq : t = (s - 3) / 2 := by
+        dsimp [t]; rw [hx2, mul_div_cancel_right₀ _ (ne_of_gt heps2_pos)]
+      have hzero : C2 * (t + 1) ^ 4 - t * (t + 2) ^ 2 = 0 := by
+        rw [hpoly t, ht_eq, sub_self, sq, zero_mul, zero_mul]
+      rw [div_eq_iff ht1_ne]
+      linarith
+  refine ⟨hub, hiff, ?_⟩
+  have htStar_pos : 0 < (s - 3) / 2 := by linarith
+  let xStar : ℝ := eps * Real.sqrt ((s - 3) / 2)
+  refine ⟨xStar, mul_pos heps (Real.sqrt_pos.mpr htStar_pos), ?_⟩
+  apply (hiff xStar).mpr
+  dsimp [xStar]
+  rw [mul_pow, Real.sq_sqrt (le_of_lt htStar_pos)]
+  ring
 
 end DipolarSingularities

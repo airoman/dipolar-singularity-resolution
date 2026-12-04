@@ -115,3 +115,19 @@ info: 'DipolarSingularities.universal_regularizer_accuracy_stiffness_uncertainty
 -/
 #guard_msgs in
 #print axioms DipolarSingularities.universal_regularizer_accuracy_stiffness_uncertainty
+
+/--
+info: 'DipolarSingularities.hyperDipolarInv_sublinear_energy_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms DipolarSingularities.hyperDipolarInv_sublinear_energy_ceiling
+
+/--
+info: 'DipolarSingularities.hyperDipolarInv2_exact_sharp_constant_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms DipolarSingularities.hyperDipolarInv2_exact_sharp_constant_iff
